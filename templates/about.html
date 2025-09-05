@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Lost & Found{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center">
+        <h1 class="display-4 fw-bold">About Lost & Found</h1>
+        <p class="lead text-muted">Helping people find their lost belongings easily and securely.</p>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="card shadow-sm p-4 mt-4">
+        <h3 class="mb-4">📌 How It Works</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Report Lost Items</h5>
+                        <p class="card-text">If you've lost something, list it here with details like location, date, and description.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Report Found Items</h5>
+                        <p class="card-text">If you've found an item, post it to help its owner reclaim it.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Search & Claim</h5>
+                        <p class="card-text">Browse lost & found listings and claim your belongings with ease.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Admin Approval</h5>
+                        <p class="card-text">All claims are verified by admins to ensure legitimacy and security.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission Section -->
+    <div class="card shadow-sm p-4 mt-4">
+        <h3 class="mb-4">🌟 Our Mission</h3>
+        <p class="mb-0">At Lost & Found, our mission is to create a seamless and secure platform for people to report and reclaim lost items. We believe in fostering a community of trust and responsibility, where every lost item has a chance to find its way back home.</p>
+    </div>
+
+    <!-- Team Section -->
+    <div class="card shadow-sm p-4 mt-4">
+        <h3 class="mb-4">👤 Meet the Team</h3>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-body text-center">
+                        <img src="{{ url_for('static', filename='geeta.jpg') }}" alt="Geeta Maddheshiya" class="rounded-circle mb-3" width="150">
+                        <h5 class="card-title">Geeta Maddheshiya</h5>
+                        <p class="card-text">Founder & Developer</p>
+                        <p class="card-text"><small class="text-muted">DY Patil International University</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-secondary btn-lg">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </div>
+</div>
+{% endblock %}

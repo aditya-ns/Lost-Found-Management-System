@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Claim Lost Item - Lost & Found{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+                <h2 class="text-center mb-4">Claim Lost Item</h2>
+
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Claim Form -->
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="item_name" class="form-label">Item Name</label>
+                        <input type="text" name="item_name" id="item_name" class="form-control" value="{{ item.item_name }}" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea name="description" id="description" class="form-control" readonly>{{ item.description }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Claim Item</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

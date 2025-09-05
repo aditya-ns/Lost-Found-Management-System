@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - Lost & Found{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+                <h2 class="text-center mb-4">Create an Account</h2>
+
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Signup Form -->
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" name="name" id="name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" name="email" id="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" name="password" id="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+
+                    <!-- User or Admin Selection -->
+                    <div class="mb-3">
+                        <label for="accountType" class="form-label">Account Type</label>
+                        <select name="account_type" class="form-control" id="accountType" onchange="toggleSecretCode()">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+
+                    <!-- Secret Code Field (Hidden by Default) -->
+                    <div class="mb-3" id="secretCodeField" style="display: none;">
+                        <label for="secret_code" class="form-label">Admin Secret Code</label>
+                        <input type="password" name="secret_code" id="secret_code" class="form-control" placeholder="Enter the admin secret code">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                    <p class="text-center mb-0">
+                        Already have an account? <a href="{{ url_for('login') }}">Log In</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleSecretCode() {
+    let accountType = document.getElementById("accountType").value;
+    let secretCodeField = document.getElementById("secretCodeField");
+
+    if (accountType === "admin") {
+        secretCodeField.style.display = "block";
+    } else {
+        secretCodeField.style.display = "none";
+    }
+}
+</script>
+{% endblock %}
